@@ -125,7 +125,7 @@ O arquivo [`examples/agent-dialogue.md`](examples/agent-dialogue.md) traz um **e
 2. As perguntas de contexto que o agente faz antes de qualquer comando.
 3. (Opcional) A mesma pergunta em um chat genérico, para comparar com a condução do agente especializado.
 
-> Os prints são da sua sessão real no harness. O diálogo em `examples/agent-dialogue.md` serve de referência para você saber o que observar e capturar.
+> Os prints são da sua sessão real no harness. O diálogo em `examples/agent-dialogue.md` serve de referência para você saber o que observar e capturar. Guarde as imagens em [`examples/evidence/`](examples/evidence/README.md), que já traz os nomes esperados e o passo a passo para adicionar.
 
 ---
 
