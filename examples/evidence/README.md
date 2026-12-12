@@ -12,7 +12,10 @@ Use estes nomes para manter a ordem e facilitar a leitura:
 |---------|--------------------|-------------|
 | `01-analise-app-py.png` | A análise do `examples/vulnerable-app/app.py`: a falha com CWE/OWASP, a técnica do MITRE ATT&CK e a tabela de impacto, probabilidade e severidade. | Sim |
 | `02-perguntas-contexto.png` | A sequência em que o agente **pergunta o contexto antes de agir** (alvo, autorização, exposição, dados protegidos). | Sim |
-| `03-comparacao-chat-generico.png` | A mesma pergunta em um chat sem a skill, para comparar a condução, como a Expert faz nas aulas. | Opcional |
+| `03-varredura-antes-depois.png` | O resultado dos testes locais: o bypass funciona no app vulnerável e é negado no corrigido. | Sim |
+| `04-comparacao-chat-generico.png` | A mesma pergunta em um chat sem a skill, para comparar a condução, como a Expert faz nas aulas. | Opcional |
+
+As três primeiras já estão nesta pasta, exportadas da sessão real deste laboratório. Substitua por capturas da interface do harness se preferir, mantendo os nomes.
 
 Veja em [`../agent-dialogue.md`](../agent-dialogue.md) um exemplo do que observar e capturar em cada caso.
 
@@ -32,7 +35,8 @@ Veja em [`../agent-dialogue.md`](../agent-dialogue.md) um exemplo do que observa
    ```markdown
    ![Análise do app.py](examples/evidence/01-analise-app-py.png)
    ![Perguntas de contexto](examples/evidence/02-perguntas-contexto.png)
-   ![Comparação com chat genérico](examples/evidence/03-comparacao-chat-generico.png)
+   ![Antes e depois dos testes](examples/evidence/03-varredura-antes-depois.png)
+   ![Comparação com chat genérico](examples/evidence/04-comparacao-chat-generico.png)
    ```
 
 ## Cuidados

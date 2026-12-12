@@ -119,13 +119,27 @@ O passo a passo para rodar os dois apps (vulnerável e corrigido) e ver a difere
 
 O arquivo [`examples/agent-dialogue.md`](examples/agent-dialogue.md) traz um **exemplo de conversa** que ilustra o comportamento esperado: o agente pergunta o contexto antes de agir, classifica a falha e apresenta impacto, probabilidade e severidade.
 
-**Prints para a entrega** (capture no seu harness; evidência visual é o que mais pesa):
+**Evidências desta sessão** (exportadas em imagem a partir da análise e dos testes locais):
 
-1. A análise do `app.py` - resposta com CWE/OWASP, MITRE ATT&CK e a tabela de impacto, probabilidade e severidade.
-2. As perguntas de contexto que o agente faz antes de qualquer comando.
-3. (Opcional) A mesma pergunta em um chat genérico, para comparar com a condução do agente especializado.
+1. Análise do `app.py`: CWE/OWASP, MITRE ATT&CK e a tabela de impacto, probabilidade e severidade.
+2. Perguntas de contexto que o agente faz antes de qualquer comando.
+3. Varredura antes e depois: o bypass funciona no app vulnerável e é negado no corrigido.
 
-> Os prints são da sua sessão real no harness. O diálogo em `examples/agent-dialogue.md` serve de referência para você saber o que observar e capturar. Guarde as imagens em [`examples/evidence/`](examples/evidence/README.md), que já traz os nomes esperados e o passo a passo para adicionar.
+![Análise do app.py](examples/evidence/01-analise-app-py.png)
+
+![Perguntas de contexto do agente](examples/evidence/02-perguntas-contexto.png)
+
+![Antes e depois dos testes locais](examples/evidence/03-varredura-antes-depois.png)
+
+**Antes e depois (resumo dos testes em `localhost`):**
+
+| Caso | Vulnerável (`:8000`) | Corrigido (`:8001`) |
+|------|----------------------|---------------------|
+| Login válido | Entra | Entra |
+| Senha errada | Negado | Negado |
+| Tentativa de injection | **Entra (falha)** | **Negado (mitigado)** |
+
+> As imagens são a exportação da sessão real deste laboratório (conteúdo do agente e resultados dos testes locais). Se quiser a captura da interface do harness, substitua os arquivos em [`examples/evidence/`](examples/evidence/README.md) mantendo os nomes.
 
 ---
 
