@@ -57,8 +57,67 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa falhas de segurança como um especialista em AppSec e orienta a correção | "Revise esse login e me diga o risco" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🛡️ Especialização em Cibersegurança (AppSec)
+
+Esta é a evolução feita neste repositório: além de mentor de estudos, o DIO Agent passa a conduzir uma **análise de vulnerabilidades como um profissional de segurança de aplicações**. Nenhum modelo foi treinado. O agente aprende pelo que está escrito nos arquivos.
+
+### Por que essa especialização
+
+Quem está aprendendo segurança precisa de mais do que "essa linha está errada". Precisa entender **o contexto**, **o risco** e **como corrigir**. O agente foi ajustado para, em vez de responder de imediato:
+
+1. **perguntar o contexto antes de agir** (alvo, autorização, exposição, stack, dados protegidos);
+2. **identificar e classificar** a falha com CWE e OWASP;
+3. **explicar a exploração** em nível conceitual (para entender e defender);
+4. **mapear a técnica** com MITRE ATT&CK;
+5. **avaliar impacto, probabilidade e severidade** sempre no mesmo formato;
+6. **orientar a correção em camadas** (imediata, causa raiz e defesa em profundidade);
+7. **validar** que a falha foi mitigada.
+
+O foco é sempre defensivo e ético: só código, sistemas e servidores do próprio estudante ou com autorização explícita, em laboratório isolado.
+
+### Arquivos criados ou alterados
+
+| Arquivo | O que faz |
+|---------|-----------|
+| [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) | O roteiro que o agente segue na análise (novo). |
+| [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) | Explica a skill para pessoas (novo). |
+| [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Fundamentos: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas (novo). |
+| [`agent/persona.md`](agent/persona.md) | Ganhou o trecho "Especialização em segurança (AppSec)" (alterado). |
+| [`AGENTS.md`](AGENTS.md) | Registra a skill na tabela e o conhecimento na base (alterado). |
+| [`examples/`](examples/) | Apps de laboratório vulnerável e corrigido, teste guiado e relatório de exemplo (novo). |
+
+### A melhoria escolhida
+
+Entre as ideias de evolução, a escolhida foi **fazer a análise sair sempre no mesmo formato**, com **impacto, probabilidade e severidade**, mais CWE, OWASP e MITRE ATT&CK. Assim o estudante compara casos, percebe o que muda o risco e monta um histórico de auditoria. O formato fixo está em `SKILL.md` e um exemplo real de saída está em [`examples/analysis-report.md`](examples/analysis-report.md).
+
+### Como rodar no harness
+
+O agente roda em qualquer harness compatível com `AGENTS.md` (veja o Passo 1 acima). O ponto de atenção: **abra o harness em um terminal na pasta deste projeto**, a que tem o `AGENTS.md`. Aberto em outro lugar, ele não encontra os seus arquivos.
+
+Depois, peça naturalmente. Exemplos de prompt:
+
+```
+Você é um especialista em AppSec. Analise o arquivo
+examples/vulnerable-app/app.py, explique a exploração, cite a técnica do
+MITRE ATT&CK, avalie impacto, probabilidade e severidade e reescreva o código.
+```
+
+```
+Descreva um cenário: um servidor Ubuntu de laboratório exposto na internet.
+Antes de sugerir qualquer comando, me pergunte o contexto que faltar.
+```
+
+### Evidências e teste guiado
+
+O passo a passo para rodar os dois apps (vulnerável e corrigido) e ver a diferença está em [`examples/README.md`](examples/README.md). Ele cobre o login normal, a falha no app vulnerável, a correção no app parametrizado e o que observar na resposta do agente. O relatório em [`examples/analysis-report.md`](examples/analysis-report.md) pode ser comparado com a análise que o agente produzir.
+
+> **Nota de portfólio:** para a entrega final, acrescente prints da análise do `app.py`, das perguntas de contexto que o agente faz e da comparação com um chat genérico. Evidência visual é o que mais pesa.
 
 ---
 
@@ -120,8 +179,12 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe sobre a DIO e sobre segurança
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+├── examples/                Laboratório: apps vulnerável e corrigido, teste guiado
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
