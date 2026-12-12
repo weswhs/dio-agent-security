@@ -90,7 +90,7 @@ O foco é sempre defensivo e ético: só código, sistemas e servidores do próp
 | [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) | Fundamentos: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas (novo). |
 | [`agent/persona.md`](agent/persona.md) | Ganhou o trecho "Especialização em segurança (AppSec)" (alterado). |
 | [`AGENTS.md`](AGENTS.md) | Registra a skill na tabela e o conhecimento na base (alterado). |
-| [`examples/`](examples/) | Apps de laboratório vulnerável e corrigido, teste guiado e relatório de exemplo (novo). |
+| [`examples/`](examples/) | Apps de laboratório vulnerável e corrigido, teste guiado, relatório de exemplo e diálogo ilustrativo (novo). |
 
 ### A melhoria escolhida
 
@@ -115,9 +115,17 @@ Antes de sugerir qualquer comando, me pergunte o contexto que faltar.
 
 ### Evidências e teste guiado
 
-O passo a passo para rodar os dois apps (vulnerável e corrigido) e ver a diferença está em [`examples/README.md`](examples/README.md). Ele cobre o login normal, a falha no app vulnerável, a correção no app parametrizado e o que observar na resposta do agente. O relatório em [`examples/analysis-report.md`](examples/analysis-report.md) pode ser comparado com a análise que o agente produzir.
+O passo a passo para rodar os dois apps (vulnerável e corrigido) e ver a diferença está em [`examples/README.md`](examples/README.md). Ele cobre o login normal, a falha no app vulnerável, a correção no app parametrizado e o que observar na resposta do agente. O relatório em [`examples/analysis-report.md`](examples/analysis-report.md) mostra a análise no formato fixo que a skill produz.
 
-> **Nota de portfólio:** para a entrega final, acrescente prints da análise do `app.py`, das perguntas de contexto que o agente faz e da comparação com um chat genérico. Evidência visual é o que mais pesa.
+O arquivo [`examples/agent-dialogue.md`](examples/agent-dialogue.md) traz um **exemplo de conversa** que ilustra o comportamento esperado: o agente pergunta o contexto antes de agir, classifica a falha e apresenta impacto, probabilidade e severidade.
+
+**Prints para a entrega** (capture no seu harness; evidência visual é o que mais pesa):
+
+1. A análise do `app.py` - resposta com CWE/OWASP, MITRE ATT&CK e a tabela de impacto, probabilidade e severidade.
+2. As perguntas de contexto que o agente faz antes de qualquer comando.
+3. (Opcional) A mesma pergunta em um chat genérico, para comparar com a condução do agente especializado.
+
+> Os prints são da sua sessão real no harness. O diálogo em `examples/agent-dialogue.md` serve de referência para você saber o que observar e capturar.
 
 ---
 
