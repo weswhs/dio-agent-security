@@ -51,11 +51,3 @@ O ponto principal a observar: **o agente pergunta o contexto antes de opinar**. 
 **DIO Agent:** Antes de sugerir qualquer comando, me conta: esse servidor é seu e você tem autorização para testá-lo? Ele guarda algum dado real ou é só de estudo? E o que você quer descobrir: se está exposto, se há senhas fracas, ou algo específico?
 
 > Repare que o agente **não sai rodando comandos**. Ele coleta o contexto primeiro. É isso que separa uma análise profissional de uma resposta genérica.
-
-## Prints sugeridos para a entrega
-
-Capture no seu harness (e guarde na pasta que preferir, por exemplo `examples/evidence/`):
-
-1. **A análise do `app.py`** - a resposta do agente com CWE/OWASP, MITRE ATT&CK e a tabela de impacto, probabilidade e severidade.
-2. **As perguntas de contexto** - a sequência em que o agente pergunta antes de agir (como nos cenários acima).
-3. **Comparação com um chat genérico (opcional)** - a mesma pergunta em um chat sem a skill, para mostrar a diferença de condução que a Expert comenta nas aulas.
